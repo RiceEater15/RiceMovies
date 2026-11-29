@@ -20,12 +20,12 @@ metaEl.innerHTML += `<span class="meta-chip"><i class="bi bi-tv"></i> TV Series<
 
 // Sources
 const buildSources = () => ({
-  'Primary':   `https://vidrock.to/tv/${showId}/${currentSeason}/${currentEpisode}?download=false`,
+  'Primary':   `https://bingeapi.st/embed/tv/${showId}/${currentSeason}/${currentEpisode}`,
   'Secondary': `https://www.2embed.cc/embedtv/${showId}&s=${currentSeason}&e=${currentEpisode}`,
   'Videasy':   `https://player.videasy.net/tv/${showId}/${currentSeason}/${currentEpisode}`,
   'Tertiary':  `https://111movies.com/tv/${showId}/${currentSeason}/${currentEpisode}`,
   'EmbedWave': `https://embedwave.cc/embed/tv/${showId}/${currentSeason}/${currentEpisode}`,
-  'BingWatch':  `https://bingeapi.st/embed/tv/${showId}/${currentSeason}/${currentEpisode}`,
+  'Vidrock':  `https://vidrock.to/tv/${showId}/${currentSeason}/${currentEpisode}?download=false`,
   'Backup':    `https://moviesapi.to/tv/${showId}-${currentSeason}-${currentEpisode}`,
   'Embed.su':  `https://embed.su/embed/tv/${showId}/${currentSeason}/${currentEpisode}`,
   'MultiEmbed':`https://multiembed.mov/directstream.php?video_id=${showId}&tmdb=1&s=${currentSeason}&e=${currentEpisode}`,

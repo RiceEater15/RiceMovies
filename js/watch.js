@@ -19,11 +19,11 @@ metaEl.innerHTML += `<span class="meta-chip"><i class="bi bi-film"></i> Movie</s
 
 // Sources
 const sources = {
-  'Primary':   `https://vidrock.to/movie/${movieId}?download=false`,
+  'Primary':   `https://bingeapi.st/embed/movie/${movieId}`,
   'Secondary': `https://www.2embed.cc/embed/${movieId}`,
   'Videasy':   `https://player.videasy.net/movie/${movieId}`,
   'EmbedWave': `https://embedwave.cc/embed/movie/${movieId}`,
-  'BingeWatch': `https://bingeapi.st/embed/movie/${movieId}`,
+  'VidRock': `https://vidrock.to/movie/${movieId}?download=false`,
   'Tertiary':  `https://111movies.com/movie/${movieId}`,
   'Backup':    `https://moviesapi.to/movie/${movieId}`,
   'Embed.su':  `https://embed.su/embed/movie/${movieId}`,
