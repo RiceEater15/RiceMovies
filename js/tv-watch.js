@@ -34,7 +34,7 @@ const buildSources = () => ({
 });
 
 const pillsContainer = document.getElementById('serverPills');
-const serverNames = ['Primary', 'Secondary', 'Videasy', 'Tertiary', 'Backup', 'Embed.su', 'MultiEmbed', 'VidLinks', '123Embed'];
+const serverNames = Object.keys(buildSources());
 
 serverNames.forEach((name, i) => {
   const pill = document.createElement('button');
