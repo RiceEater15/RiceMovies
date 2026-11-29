@@ -2,13 +2,130 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Favorites - RiceMovies</title>
+  <title>Terms of Service - RiceMovies</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/index.css">
+  <style>
+    /* ── TOS PAGE (uses variables from index.css) ── */
+    .legal-hero {
+      position: relative;
+      padding: 140px 4vw 48px;
+      background:
+        radial-gradient(ellipse at top left, rgba(229,9,20,0.25), transparent 60%),
+        linear-gradient(to bottom, var(--bg2), var(--bg));
+      border-bottom: 1px solid var(--border);
+    }
+    .legal-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+    .legal-hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 560px;
+      line-height: 1.6;
+    }
+    .legal-updated {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 18px;
+      font-size: 0.78rem; color: var(--gold);
+      letter-spacing: 1px; text-transform: uppercase; font-weight: 600;
+    }
+
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 48px;
+      padding: 48px 4vw 80px;
+      max-width: 1200px;
+    }
+
+    .legal-toc {
+      position: sticky; top: 92px;
+      align-self: start;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .legal-toc span {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px;
+    }
+    .legal-toc a {
+      padding: 7px 12px;
+      border-left: 2px solid var(--border);
+      font-size: 0.88rem; color: var(--muted);
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .legal-toc a:hover {
+      color: #fff;
+      border-color: var(--red);
+      background: var(--surface);
+    }
+
+    .legal-notice {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: rgba(229,9,20,0.08);
+      border: 1px solid rgba(229,9,20,0.35);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 36px;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    .legal-notice i { color: var(--red); font-size: 1.3rem; flex-shrink: 0; }
+
+    .legal-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 26px 28px;
+      margin-bottom: 16px;
+      scroll-margin-top: 92px;
+    }
+    .legal-section h2 {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.2rem; font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .legal-section h2 .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 6px;
+      background: var(--red); color: #fff;
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .legal-section p,
+    .legal-section li {
+      color: rgba(229,229,229,0.82);
+      font-size: 0.93rem;
+      line-height: 1.7;
+    }
+    .legal-section ul { padding-left: 20px; margin-top: 8px; }
+    .legal-section li { margin-bottom: 4px; }
+    .legal-section a { color: var(--gold); }
+
+    .legal-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 4vw;
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .legal-footer a:hover { color: #fff; }
+
+    @media (max-width: 768px) {
+      .legal-layout { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; }
+      .legal-toc { position: static; }
+      .legal-section { padding: 20px; }
+      .legal-hero { padding-top: 110px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -17,15 +134,75 @@
       <a href="index.html" class="nav-logo">RiceMovies</a>
       <div class="nav-links">
         <a href="index.html">Discover</a>
-        <a href="favorite.html" class="active">Favorites</a>
+        <a href="favorite.html">Favorites</a>
         <a href="downloads.html">Downloads</a>
+        <a href="tos.html" class="active">Terms of Service</a>
       </div>
     </div>
     <div class="navbar-right"></div>
   </nav>
-<div>
-  <h2>tos</h2>
-  <p>this is not my servers so i do not assume any legal responsibilites</p>
-</div>
+
+  <header class="legal-hero">
+    <h1>Terms of Service</h1>
+    <p>Please read these terms before using RiceMovies. By using the site, you agree to them.</p>
+    <div class="legal-updated"><i class="bi bi-clock-history"></i> Last updated November 29, 2026</div>
+  </header>
+
+  <main class="legal-layout">
+    <aside class="legal-toc">
+      <span>On this page</span>
+      <a href="#hosting">Content hosting</a>
+      <a href="#liability">Liability</a>
+      <a href="#third-party">Third-party links</a>
+      <a href="#use">Acceptable use</a>
+      <a href="#changes">Changes</a>
+    </aside>
+
+    <div>
+      <div class="legal-notice">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <div><strong>RiceMovies does not host any content.</strong> Everything shown on this site comes from servers that are not owned or operated by RiceMovies.</div>
+      </div>
+
+      <section class="legal-section" id="hosting">
+        <h2><span class="num">1</span> Content hosting</h2>
+        <p>RiceMovies does not store, upload, or host any media files on its own servers. All content is provided by third-party services, and RiceMovies has no control over what those services make available.</p>
+      </section>
+
+      <section class="legal-section" id="liability">
+        <h2><span class="num">2</span> Liability</h2>
+        <p>Because these are not our servers, RiceMovies does not assume any legal responsibility for the content you access through the site. The site is provided "as is", without warranties of any kind, and we are not liable for any damages that result from using it.</p>
+      </section>
+
+      <section class="legal-section" id="third-party">
+        <h2><span class="num">3</span> Third-party links</h2>
+        <p>Any questions or concerns about specific content should be directed to the third party that hosts it. RiceMovies is not responsible for the availability, accuracy, or legality of third-party content.</p>
+      </section>
+
+      <section class="legal-section" id="use">
+        <h2><span class="num">4</span> Acceptable use</h2>
+        <p>By using RiceMovies, you agree that:</p>
+        <ul>
+          <li>You are responsible for following the laws in your country or region.</li>
+          <li>You will not attempt to disrupt, overload, or misuse the site.</li>
+          <li>You use the site at your own risk.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" id="changes">
+        <h2><span class="num">5</span> Changes to these terms</h2>
+        <p>These terms may be updated at any time. Continuing to use RiceMovies after changes are posted means you accept the updated terms.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="legal-footer">
+    <span>© 2026 RiceMovies</span>
+    <a href="index.html"><i class="bi bi-arrow-left"></i> Back to Discover</a>
+  </footer>
+
+  <script>
+    document.title = 'Terms of Service - RiceMovies';
+  </script>
 </body>
 </html>
