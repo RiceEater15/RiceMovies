@@ -23,6 +23,7 @@ const sources = {
   'Secondary': `https://www.2embed.cc/embed/${movieId}`,
   'Videasy':   `https://player.videasy.net/movie/${movieId}`,
   'EmbedWave': `https://embedwave.cc/embed/movie/{tmdb_id}`,
+  'BingeWatch': `https://bingeapi.st/embed/movie/{id}`,
   'Tertiary':  `https://111movies.com/movie/${movieId}`,
   'Backup':    `https://moviesapi.to/movie/${movieId}`,
   'Embed.su':  `https://embed.su/embed/movie/${movieId}`,

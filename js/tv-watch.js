@@ -25,6 +25,7 @@ const buildSources = () => ({
   'Videasy':   `https://player.videasy.net/tv/${showId}/${currentSeason}/${currentEpisode}`,
   'Tertiary':  `https://111movies.com/tv/${showId}/${currentSeason}/${currentEpisode}`,
   'EmbedWave': `https://embedwave.cc/embed/tv/{tmdb_id}/{season}/{episode}`,
+  'BingWatch':  `https://bingeapi.st/embed/tv/{id}/{season}/{episode}`,
   'Backup':    `https://moviesapi.to/tv/${showId}-${currentSeason}-${currentEpisode}`,
   'Embed.su':  `https://embed.su/embed/tv/${showId}/${currentSeason}/${currentEpisode}`,
   'MultiEmbed':`https://multiembed.mov/directstream.php?video_id=${showId}&tmdb=1&s=${currentSeason}&e=${currentEpisode}`,
