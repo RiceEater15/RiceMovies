@@ -15,6 +15,9 @@ jobs:
       - name: Checkout RiceMovies
         uses: actions/checkout@v4
 
+      - name: Create iOS workspace
+        run: mkdir -p ios-wrapper
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -30,7 +33,7 @@ jobs:
         run: |
           npm init -y
           npm install @capacitor/core@7 @capacitor/ios@7
-          npm install --save-dev @capacitor/cli@7
+          npm install --save-dev @capacitor/cli@7 typescript
 
       - name: Configure RiceMovies
         working-directory: ios-wrapper
