@@ -26,41 +26,42 @@ jobs:
           xcodebuild -version
 
       - name: Install Capacitor
-        working-directory: ${{ github.workspace }}
+        working-directory: ios-wrapper
         run: |
-          mkdir -p ios-wrapper
-          cd ios-wrapper
           npm init -y
           npm install @capacitor/core@7 @capacitor/ios@7
-          npm install --save-dev @capacitor/cli@7 typescript
+          npm install --save-dev @capacitor/cli@7
 
       - name: Configure RiceMovies
         working-directory: ios-wrapper
         run: |
-          npx cap init RiceMovies com.vietricelord.ricemovies --web-dir=www
-
           mkdir -p www
 
-          cat > capacitor.config.ts <<'EOF'
-          import type { CapacitorConfig } from '@capacitor/cli';
-
-          const config: CapacitorConfig = {
-            appId: 'com.vietricelord.ricemovies',
-            appName: 'RiceMovies',
-            webDir: 'www',
-            server: {
-              url: 'https://ricemovies.vercel.app/',
-              cleartext: false
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.vietricelord.ricemovies",
+            "appName": "RiceMovies",
+            "webDir": "www",
+            "server": {
+              "url": "https://ricemovies.vercel.app/",
+              "cleartext": false
             },
-            ios: {
-              contentInset: 'automatic'
+            "ios": {
+              "contentInset": "automatic"
             }
-          };
-
-          export default config;
+          }
           EOF
 
-          echo '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>' > www/index.html
+          cat > www/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+          </head>
+          <body></body>
+          </html>
+          EOF
 
       - name: Generate iOS project
         working-directory: ios-wrapper
