@@ -12,13 +12,14 @@ jobs:
     runs-on: macos-15
 
     steps:
-      - name: Checkout
+      - name: Checkout RiceMovies
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Setup Xcode
         run: |
@@ -27,18 +28,18 @@ jobs:
 
       - name: Install Capacitor
         run: |
-          mkdir ios-wrapper
+          mkdir -p ios-wrapper
           cd ios-wrapper
           npm init -y
           npm install @capacitor/core@7 @capacitor/ios@7
-          npm install --save-dev @capacitor/cli@7
+          npm install --save-dev @capacitor/cli@7 typescript
 
-      - name: Configure application
+      - name: Configure RiceMovies
         working-directory: ios-wrapper
         run: |
           npx cap init RiceMovies com.vietricelord.ricemovies --web-dir=www
 
-          mkdir www
+          mkdir -p www
 
           cat > capacitor.config.ts <<'EOF'
           import type { CapacitorConfig } from '@capacitor/cli';
@@ -59,7 +60,7 @@ jobs:
           export default config;
           EOF
 
-          echo '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body></body></html>' > www/index.html
+          echo '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>' > www/index.html
 
       - name: Generate iOS project
         working-directory: ios-wrapper
@@ -67,14 +68,14 @@ jobs:
           npx cap add ios
           npx cap sync ios
 
-      - name: Resolve Swift packages
+      - name: Resolve Swift dependencies
         working-directory: ios-wrapper/ios/App
         run: |
           xcodebuild -resolvePackageDependencies \
             -project App.xcodeproj \
             -scheme App
 
-      - name: Build iOS app
+      - name: Build iOS application
         working-directory: ios-wrapper/ios/App
         run: |
           xcodebuild \
@@ -97,3 +98,4 @@ jobs:
         with:
           name: RiceMovies-iOS
           path: RiceMovies.ipa
+          if-no-files-found: error
