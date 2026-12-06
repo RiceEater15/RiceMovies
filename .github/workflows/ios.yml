@@ -72,21 +72,27 @@ jobs:
           npx cap add ios
           npx cap sync ios
 
+      - name: Install CocoaPods dependencies
+        working-directory: ios-wrapper/ios/App
+        run: |
+          pod install
+
       - name: Resolve Swift dependencies
         working-directory: ios-wrapper/ios/App
         run: |
           xcodebuild -resolvePackageDependencies \
-            -project App.xcodeproj \
+            -workspace App.xcworkspace \
             -scheme App
 
       - name: Build iOS application
         working-directory: ios-wrapper/ios/App
         run: |
           xcodebuild \
-            -project App.xcodeproj \
+            -workspace App.xcworkspace \
             -scheme App \
             -configuration Release \
             -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             build
