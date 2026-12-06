@@ -19,7 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Setup Xcode
         run: |
@@ -27,6 +26,7 @@ jobs:
           xcodebuild -version
 
       - name: Install Capacitor
+        working-directory: ${{ github.workspace }}
         run: |
           mkdir -p ios-wrapper
           cd ios-wrapper
