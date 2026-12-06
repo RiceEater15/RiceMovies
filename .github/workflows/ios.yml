@@ -1,0 +1,90 @@
+
+name: Build RiceMovies iOS IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout RiceMovies
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Create iOS wrapper
+        run: |
+          mkdir -p ios-wrapper
+          cd ios-wrapper
+          npm init -y
+          npm install @capacitor/core @capacitor/ios
+          npm install -D @capacitor/cli
+
+          npx cap init RiceMovies com.vietricelord.ricemovies \
+            --web-dir=www
+
+          mkdir -p www
+
+          cat > www/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta name="viewport"
+              content="width=device-width, initial-scale=1, maximum-scale=1">
+            <style>
+              html, body {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                background: #070707;
+              }
+              iframe {
+                width: 100%;
+                height: 100%;
+                border: 0;
+              }
+            </style>
+          </head>
+          <body>
+            <iframe
+              src="https://ricemovies.vercel.app/"
+              allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </body>
+          </html>
+          EOF
+
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Build unsigned iOS application
+        run: |
+          cd ios-wrapper/ios/App
+          xcodebuild \
+            -project App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R ios-wrapper/ios/App/build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r RiceMovies.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: RiceMovies-iOS
+          path: RiceMovies.ipa
